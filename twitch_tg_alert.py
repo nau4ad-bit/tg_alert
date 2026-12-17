@@ -72,11 +72,11 @@ DEFAULT_CHANNELS = {
     "nayomy_cs": "25 000 pts",
     "qiyarah": "25 000 pts",
     "jkaem": "25 000 pts",
-    "xkacpersky": "20 000 pts",
-    "davidg": "10 000 pts",
+    "xkacperskycs": "20 000 pts",
+    "dav1gcs": "10 000 pts",
 }
 
-REMOVED_LOGINS = {"sstinix", "sstiniks"}
+REMOVED_LOGINS = {"sstinix", "sstiniks", "xkacpersky", "davidg"}
 
 DAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
@@ -136,7 +136,7 @@ def load_channels():
                     if str(k).lower().strip() not in REMOVED_LOGINS
                 }
                 changed = len(cleaned) != len(data)
-                for login, default_cost in [("xkacpersky", "20 000 pts"), ("davidg", "10 000 pts")]:
+                for login, default_cost in [("xkacperskycs", "20 000 pts"), ("dav1gcs", "10 000 pts")]:
                     if login not in cleaned:
                         cleaned[login] = default_cost
                         changed = True
