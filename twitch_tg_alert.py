@@ -71,9 +71,12 @@ DEFAULT_CHANNELS = {
     "axechoo": "10 000 pts",
     "nayomy_cs": "25 000 pts",
     "qiyarah": "25 000 pts",
-    "sstinix": "35 000 pts",
     "jkaem": "25 000 pts",
+    "xkacpersky": "20 000 pts",
+    "davidg": "10 000 pts",
 }
+
+REMOVED_LOGINS = {"sstinix", "sstiniks"}
 
 DAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
@@ -127,7 +130,19 @@ def load_channels():
             with open(CHANNELS_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict) and data:
-                return {str(k).lower().strip(): str(v).strip() for k, v in data.items()}
+                cleaned = {
+                    str(k).lower().strip(): str(v).strip()
+                    for k, v in data.items()
+                    if str(k).lower().strip() not in REMOVED_LOGINS
+                }
+                changed = len(cleaned) != len(data)
+                for login, default_cost in [("xkacpersky", "20 000 pts"), ("davidg", "10 000 pts")]:
+                    if login not in cleaned:
+                        cleaned[login] = default_cost
+                        changed = True
+                if changed:
+                    save_channels(cleaned)
+                return cleaned
         except Exception as e:
             print(f"[!] Ошибка чтения channels.json: {e}")
     channels = dict(DEFAULT_CHANNELS)
